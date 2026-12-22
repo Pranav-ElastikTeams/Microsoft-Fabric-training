@@ -1,0 +1,82 @@
+table member_engagement
+	lineageTag: 5c6d8f0c-55f4-4ce9-a1be-42d164c9d776
+	sourceLineageTag: [dbo].[member_engagement]
+
+	column member_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 30629b57-9d78-4809-b90d-cccec843d07e
+		sourceLineageTag: member_key
+		summarizeBy: none
+		sourceColumn: member_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column events_registered
+		dataType: int64
+		formatString: 0
+		lineageTag: 29f7c561-c5e5-4322-b15f-f2c540ca8601
+		sourceLineageTag: events_registered
+		summarizeBy: sum
+		sourceColumn: events_registered
+
+		annotation SummarizationSetBy = Automatic
+
+	column events_attended
+		dataType: int64
+		formatString: 0
+		lineageTag: 454852d5-2f8e-4bd3-9be2-59e59339c492
+		sourceLineageTag: events_attended
+		summarizeBy: sum
+		sourceColumn: events_attended
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_spend
+		dataType: double
+		lineageTag: 996d97f0-fa54-4576-94fc-44cd935fca67
+		sourceLineageTag: event_spend
+		summarizeBy: sum
+		sourceColumn: event_spend
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_dues_paid
+		dataType: double
+		lineageTag: 6c7af9cf-0d24-4e76-b35e-17eb1b0ace28
+		sourceLineageTag: total_dues_paid
+		summarizeBy: sum
+		sourceColumn: total_dues_paid
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dues_payments
+		dataType: int64
+		formatString: 0
+		lineageTag: a7bfb55c-8d57-4cec-802f-ee4da31ab716
+		sourceLineageTag: dues_payments
+		summarizeBy: sum
+		sourceColumn: dues_payments
+
+		annotation SummarizationSetBy = Automatic
+
+	column engagement_tier
+		dataType: string
+		lineageTag: 48afc4a9-f3be-4ced-819a-6c574c8efdcf
+		sourceLineageTag: engagement_tier
+		summarizeBy: none
+		sourceColumn: engagement_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	partition member_engagement = entity
+		mode: directLake
+		source
+			entityName: member_engagement
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_gold'
+

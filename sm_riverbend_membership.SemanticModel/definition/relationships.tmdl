@@ -1,0 +1,26 @@
+relationship 6d90c3df-7ba9-bd28-7f18-598a6e368042
+	fromColumn: fact_event_registration.member_key
+	toColumn: dim_member.member_key
+
+relationship e8351905-dd67-e334-2a67-69dff0805b7b
+	fromColumn: fact_event_registration.event_key
+	toColumn: dim_event.event_key
+
+relationship 42aee250-bc56-55b2-123f-62ccdbdb393e
+	fromColumn: fact_dues_payment.member_key
+	toColumn: dim_member.member_key
+
+relationship 0570e2a7-38e0-4782-cae6-b4687346cde0
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: dim_member.member_key
+	toColumn: member_engagement.member_key
+
+relationship 1262670c-cae3-fbeb-3b74-c56f8ee92d0f
+	fromColumn: fact_event_registration.date_key
+	toColumn: dim_date.date_key
+
+relationship 49a71941-3ab4-2acf-9067-34c2465b9dfc
+	fromColumn: fact_dues_payment.date_key
+	toColumn: dim_date.date_key
+

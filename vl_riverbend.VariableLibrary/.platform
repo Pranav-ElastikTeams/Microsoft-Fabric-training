@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "VariableLibrary",
+    "displayName": "vl_riverbend"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "466c175e-b29b-9f51-4b9a-81461452a2e1"
+  }
+}

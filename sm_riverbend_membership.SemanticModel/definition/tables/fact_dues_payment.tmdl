@@ -1,0 +1,79 @@
+table fact_dues_payment
+	lineageTag: 4dcbf28c-b0d5-468f-9f25-c6a2007c54d2
+	sourceLineageTag: [dbo].[fact_dues_payment]
+
+	measure 'Dues Revenue' = SUM(fact_dues_payment[amount])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 772d7b8c-aa94-4b91-9472-2e9e190028e6
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column payment_id
+		dataType: string
+		lineageTag: 3e079c4e-16df-4c79-bd50-41f8a4965f9f
+		sourceLineageTag: payment_id
+		summarizeBy: none
+		sourceColumn: payment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column member_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 41b18bc0-4a52-42cd-9716-7dc4ca5be995
+		sourceLineageTag: member_key
+		summarizeBy: none
+		sourceColumn: member_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: aa80d63a-b6a3-4638-8798-90dd8f850128
+		sourceLineageTag: date_key
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_type
+		dataType: string
+		lineageTag: c5e7c5d2-6474-482f-8343-2c5b2543bf48
+		sourceLineageTag: payment_type
+		summarizeBy: none
+		sourceColumn: payment_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_method
+		dataType: string
+		lineageTag: 721882c0-4843-4c01-bba2-df24c1677d6b
+		sourceLineageTag: payment_method
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount
+		dataType: double
+		lineageTag: 4f037f7d-cc3f-4c43-869e-7c24a709d23d
+		sourceLineageTag: amount
+		summarizeBy: sum
+		sourceColumn: amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_dues_payment = entity
+		mode: directLake
+		source
+			entityName: fact_dues_payment
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_gold'
+

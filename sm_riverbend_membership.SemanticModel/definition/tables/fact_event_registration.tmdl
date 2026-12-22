@@ -1,0 +1,110 @@
+table fact_event_registration
+	lineageTag: 499cc450-b1bc-4d5b-a0d6-ed2963d7bf8d
+	sourceLineageTag: [dbo].[fact_event_registration]
+
+	measure 'Event Revenue' = SUM(fact_event_registration[amount_paid])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 685c2449-a6be-4142-82ff-bd93e0566acd
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure Registrations = COUNTROWS(fact_event_registration)
+		formatString: 0
+		lineageTag: 29192cbc-42ba-4230-a312-2f6c0b365a1d
+
+		changedProperty = Name
+
+	measure Attendees = SUM(fact_event_registration[attended_flag])
+		formatString: 0
+		lineageTag: 38888772-3e16-46f6-a096-38266ca83508
+
+		changedProperty = Name
+
+	measure 'Attendance Rate' = DIVIDE([Attendees], [Registrations])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 219e0b00-2336-4139-a15b-31afdbdd058b
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	column registration_id
+		dataType: string
+		lineageTag: c2d2d615-c19f-4bf9-b552-26349c7d4b82
+		sourceLineageTag: registration_id
+		summarizeBy: none
+		sourceColumn: registration_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column member_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 65a5aa53-39ef-448c-9454-4b6db47e383c
+		sourceLineageTag: member_key
+		summarizeBy: none
+		sourceColumn: member_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column event_key
+		dataType: int64
+		formatString: 0
+		lineageTag: b4ac2c4a-b3e6-4066-ba7e-34754bba9512
+		sourceLineageTag: event_key
+		summarizeBy: none
+		sourceColumn: event_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: a70d43d1-b93c-4d5b-b400-1e036d4ae065
+		sourceLineageTag: date_key
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column registration_status
+		dataType: string
+		lineageTag: 8d3e5ba7-7e02-4087-a647-364c9a4d6354
+		sourceLineageTag: registration_status
+		summarizeBy: none
+		sourceColumn: registration_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column attended_flag
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e4d7134-7909-470c-a97d-6b0ccc6969ba
+		sourceLineageTag: attended_flag
+		summarizeBy: sum
+		sourceColumn: attended_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column amount_paid
+		dataType: double
+		lineageTag: e054b025-102e-4892-aa81-00139914cb13
+		sourceLineageTag: amount_paid
+		summarizeBy: sum
+		sourceColumn: amount_paid
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fact_event_registration = entity
+		mode: directLake
+		source
+			entityName: fact_event_registration
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_gold'
+

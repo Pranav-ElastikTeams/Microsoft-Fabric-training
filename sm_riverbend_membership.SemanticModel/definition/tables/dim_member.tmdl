@@ -1,0 +1,101 @@
+table dim_member
+	lineageTag: ea674117-099e-4864-b4cf-90acb822ec66
+	sourceLineageTag: [dbo].[dim_member]
+
+	measure 'Active Members' = CALCULATE(COUNTROWS(dim_member), dim_member[member_status] = "Active")
+		formatString: 0
+		lineageTag: d61beaf1-7a73-4d21-b690-1d21c173cab9
+
+		changedProperty = Name
+
+	column member_key
+		dataType: int64
+		formatString: 0
+		lineageTag: d8a71106-6590-46eb-bdb8-5991cd21def5
+		sourceLineageTag: member_key
+		summarizeBy: none
+		sourceColumn: member_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column member_id
+		dataType: string
+		lineageTag: 6f8efd9d-2e8e-4ab3-b548-46ed5f53e0b4
+		sourceLineageTag: member_id
+		summarizeBy: none
+		sourceColumn: member_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_name
+		dataType: string
+		lineageTag: 21723af0-6d61-40e1-9158-c59e3ac2a0cb
+		sourceLineageTag: full_name
+		summarizeBy: none
+		sourceColumn: full_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column email
+		dataType: string
+		lineageTag: 965f002d-108f-4ff1-bf0d-b439155352a3
+		sourceLineageTag: email
+		summarizeBy: none
+		sourceColumn: email
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: f8f4e289-424f-4941-bf5f-fe66da135a7f
+		sourceLineageTag: city
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column join_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: edc3f5d0-b38c-4a34-9f58-68f3a8445ef1
+		sourceLineageTag: join_date
+		summarizeBy: none
+		sourceColumn: join_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column join_year
+		dataType: int64
+		formatString: 0
+		lineageTag: d0aaf117-b0c3-4926-8cd3-cde52daa3395
+		sourceLineageTag: join_year
+		summarizeBy: sum
+		sourceColumn: join_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column membership_type
+		dataType: string
+		lineageTag: 4d23f51e-89ea-4c19-8d88-cc84a3f1b251
+		sourceLineageTag: membership_type
+		summarizeBy: none
+		sourceColumn: membership_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column member_status
+		dataType: string
+		lineageTag: 28852acb-e074-4343-8b66-007f54750541
+		sourceLineageTag: member_status
+		summarizeBy: none
+		sourceColumn: member_status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_member = entity
+		mode: directLake
+		source
+			entityName: dim_member
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_gold'
+
